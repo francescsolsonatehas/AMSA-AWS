@@ -6,14 +6,14 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Jordi Mateo Fornés">
   <title>AMSA - Fall 2025 – Sistema de fitxers (I)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
@@ -101,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-00ad5a49dff614330cd349bcec985ec3.css">
   <link rel="stylesheet" href="styles.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -223,7 +223,6 @@ Jordi Mateo Fornés
 <section id="necessitat-dun-sistema-de-fitxers-i" class="slide level2">
 <h2>Necessitat d’un Sistema de Fitxers (I)</h2>
 <p>La implementació d’un <strong>Sistema de Fitxers (FS)</strong> és essencial per a l’organització, emmagatzematge i recuperació eficient de la informació en qualsevol sistema operatiu modern.</p>
-<div title="Observació">
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -234,7 +233,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>En els sistemes operatius moderns (<em>UNIX-like</em>), el seu rol s’estén molt més enllà de la gestió de dades persistents al disc, abracant una filosofia fonamental.</p>
-</div>
 </div>
 </div>
 </div>
@@ -285,7 +283,6 @@ Jordi Mateo Fornés
 </tr>
 </tbody>
 </table>
-<div title="Avantatge">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -296,7 +293,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>La implementació d’un sistema de fitxers permet unificar l’accés a recursos heterogenis. El kernel pot tractar una E/S a <code>/dev/sda1</code> (blocs físics) i una E/S a <code>/proc/cpuinfo</code> (informació virtual) utilitzant la <strong>mateixa API</strong>. API.</p>
-</div>
 </div>
 </div>
 </div>
@@ -340,7 +336,6 @@ Jordi Mateo Fornés
 <section id="virtual-filesystem-switch-vfs" class="slide level2 smaller">
 <h2>Virtual Filesystem Switch (VFS)</h2>
 <p>Un <strong>Sistema de Fitxers (FS)</strong> és la capa lògica fonamental que gestiona l’accés i l’organització dels objectes (fitxers i directoris) sobre un dispositiu d’emmagatzematge.</p>
-<div title="Múltiples FS actius">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -358,7 +353,6 @@ Jordi Mateo Fornés
 <li class="fragment"><strong>procfs</strong> per a informació del kernel (<code>/proc</code>)</li>
 </ul>
 <p>Cadascun muntat en un punt d’accés lògic diferent.</p>
-</div>
 </div>
 </div>
 </div>
@@ -418,6 +412,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">classDiagram
     direction LR
     
@@ -468,7 +463,6 @@ Jordi Mateo Fornés
 </div>
 </div>
 </div>
-<div title="Impacte del Dentry">
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -479,7 +473,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>Una <code>Dentry Cache</code> saturada o poc eficient pot degradar significativament el rendiment del sistema (<strong>I/O latency</strong>), ja que el kernel es veu forçat a re-llegir l’estructura de directoris directament del disc.</p>
-</div>
 </div>
 </div>
 </div>
@@ -513,7 +506,6 @@ Jordi Mateo Fornés
 <section id="el-superbloc" class="slide level2">
 <h2>El Superbloc</h2>
 <p>El <strong>Superbloc</strong> és el punt de referència absolut de qualsevol Sistema de Fitxers (FS). Sense aquesta estructura, el <em>kernel</em> no pot ni tan sols intentar muntar el volum.</p>
-<div title="Avís">
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -524,7 +516,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>Si el <strong>Superbloc</strong> es corromp (per un error de disc o d’E/S), el sistema de fitxers esdevé <strong>inaccessible</strong> fins que es restaura una de les seves còpies de seguretat (<em>backup copies</em>).</p>
-</div>
 </div>
 </div>
 </div>
@@ -622,7 +613,6 @@ Jordi Mateo Fornés
 </div>
 </div>
 </div>
-<div title="FS Grans">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -633,7 +623,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>Es carreguen parcialment i a demanda per no gastar massa memòria en FS grans.</p>
-</div>
 </div>
 </div>
 </div>
@@ -700,6 +689,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">graph TD
     A[Crida al Sistema open, read] --&gt; B{VFS};
     B --&gt;|Operació abstracta| C1[Driver FS Específic Ext4];
@@ -768,6 +758,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram 
     participant P as Procés
     participant VFS as VFS (Kernel)
@@ -793,6 +784,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram
     participant P as Procés
     participant VFS as VFS (Kernel)
@@ -816,6 +808,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram
     participant P as Procés
     participant VFS as VFS 
@@ -840,6 +833,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram
     participant P as Procés
     participant VFS as VFS
@@ -888,6 +882,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram
     participant P as Procés
     participant VFS as VFS
@@ -913,6 +908,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram
     participant P as Procés
     participant VFS as VFS
@@ -973,7 +969,6 @@ Jordi Mateo Fornés
 <li class="fragment"><strong>Creació i Cerca:</strong> <code>create</code>, <strong><code>lookup</code></strong>, <code>link</code>, <code>unlink</code>.</li>
 <li class="fragment"><strong>Directori i Enllaços:</strong> <code>mkdir</code>, <code>rmdir</code>, <code>symlink</code>, <code>readlink</code>, <code>rename</code>.</li>
 </ul>
-<div title="Tipus d'Inode">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -989,7 +984,6 @@ Jordi Mateo Fornés
 <li class="fragment"><strong>FS Inode:</strong> Estructura interna del <em>driver</em> (p.&nbsp;ex., la versió Ext4 o XFS).</li>
 </ol>
 <p>El <em>driver</em> és responsable de la conversió entre aquestes dues estructures segons sigui necessari.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1037,7 +1031,6 @@ Jordi Mateo Fornés
 </tr>
 </tbody>
 </table>
-<div title="Optimització de la Dentry Cache">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1051,12 +1044,10 @@ Jordi Mateo Fornés
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="cache-de-pàgines-dades-i-es" class="slide level2 smaller">
 <h2>Cache de pàgines: Dades i E/S</h2>
 <p>La <strong>Cache de pàgines</strong> és el mecanisme principal del <em>kernel</em> per a la gestió de dades d’E/S, utilitzat per tots els sistemes de fitxers. Emmagatzema els blocs de dades del fitxer a la memòria del sistema,per a la lectura ràpida i per a l’escriptura diferida.</p>
-<div title="Gestió de Memòria">
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1070,12 +1061,10 @@ Jordi Mateo Fornés
 </div>
 </div>
 </div>
-</div>
 <ul>
 <li class="fragment"><strong>Dades Cachejades:</strong> Només dades de fitxers, no metadades de nivell de bloc (<em>block device data</em>).</li>
 <li class="fragment"><strong>Mecanismes d’E/S:</strong> Suporta operacions <code>read()</code>, <code>write()</code> i <strong><code>mmap()</code></strong> (mapes de memòria).</li>
 </ul>
-<div title="Estructura Interna: Ràdix-Arbre">
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1086,7 +1075,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>La <strong>Cache de pàgines</strong> utilitza una estructura de dades Radix Tree per mapejar de manera eficient els offsets de fitxer a les pàgines de memòria. Això permet accés ràpid a pàgines de dades grans.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1243,6 +1231,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">sequenceDiagram
     participant P as Procés
     participant K as Kernel
@@ -1322,6 +1311,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">graph TD
     A[Inode] --&gt; B[Extent Header]
     B --&gt; C1[Extent 1]
@@ -1357,6 +1347,7 @@ Jordi Mateo Fornés
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">graph TD
     A[Inode] --&gt; B[HTree Root]
     B --&gt; C1[Node No Fulla 1]
@@ -1410,7 +1401,6 @@ Jordi Mateo Fornés
 <h2>That’s all</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div title="Take Home Message">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1421,7 +1411,6 @@ Jordi Mateo Fornés
 </div>
 <div class="callout-content">
 <p>Els sistemes de fitxers són complexos i crítics per al rendiment i la fiabilitat del sistema operatiu. El VFS proporciona una capa d’abstracció que permet gestionar diferents tipus de sistemes de fitxers de manera uniforme. Sistemes de fitxers com EXT4 han evolucionat per abordar problemes de rendiment i consistència, incorporant característiques com els extents i el journaling.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1469,7 +1458,7 @@ Jordi Mateo Fornés
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1724,7 +1713,8 @@ Jordi Mateo Fornés
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1733,8 +1723,69 @@ Jordi Mateo Fornés
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1748,6 +1799,7 @@ Jordi Mateo Fornés
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
