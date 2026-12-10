@@ -3,8 +3,8 @@ project:
   output-dir: docs
 
 website:
-  title: "AMSA - Fall 2025"
-  description: "Course materials for AMSA - Fall 2025"
+  title: "AMSA - Fall 2026"
+  description: "Course materials for AMSA - Fall 2026"
   site-url: "https://francescsolsonatehas.github.io/AMSA-AWS/index.html"
   repo-url: https://github.com/francescsolsonatehas/AMSA-AWS
 
