@@ -21,11 +21,12 @@ AWS' relational database service (RDS) is a very interesting option for deployin
 
 2. In the **Aurora and RDS** dashboard, click on **Create a database**
 
-    * Choose a database creation method **Full configuration**
+
     * Select data base engine **MySQL**
-    * Select the data base version **MySQL 8.0.43**
-    * Select the template **Sandbox**
+    * Choose a database creation method **Full configuration**
+    * Select the template **Free tier**
     * Select **Single-AZ DB instance deployment (1 instance)**
+    * Select the data base version **MySQL 8.4.11**
     * DB instance identifier **wordpress-db**
     * Master username **admin**
     * Credential management: **self-managed**
@@ -36,9 +37,12 @@ AWS' relational database service (RDS) is a very interesting option for deployin
 3. Wait a few minutes until the column **Status** turns green and says **Available**. The database creation process may take some time.
 
 
-4. Once the database is available, click on the database and go to the tab **Connectivity & security** to view the connection details.
-
+4. Once the database is available, click on the database
+   
     * DB identifier: `wordpress-db`
+
+     And go to the tab **Connectivity & security** to view the connection details. Click on Endpoints
+
     * Endpoint (similar to): `wordpress-db.cp66aquygfg3.us-east-1.rds.amazonaws.com`
     * Port: `3306`
 
