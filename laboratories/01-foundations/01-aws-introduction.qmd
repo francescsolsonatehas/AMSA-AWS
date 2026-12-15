@@ -194,7 +194,7 @@ The first step will be to go to the `EC2` dashboard. You can do this by typing `
 
 ![AWS Dashboard](../../figs/laboratories/01-intro/searchbar.png)
 
-Once you're on the EC2 dashboard, click on `Instances` > `Launch Instance`, as shown below:
+Once you're on the EC2 dashboard, click on `Instances` > `Launch Instances`, as shown below:
 
 ![AWS Dashboard](../../figs/laboratories/01-intro/ec2-1.png)
 
@@ -299,7 +299,7 @@ To transfer a data file  (`workload.csv`) to the EC2 instance, we will use SFTP 
 	```
 
 
-### 7.2. Setup and Python script execution in the EC2 {#pas-1-configuracio-de-lentorn-remot-a-lec2}
+### 7.2. Setup a Python script in the EC2 {#pas-1-configuracio-de-lentorn-remot-a-lec2}
 
 First, we need to prepare the environment on our EC2 instance. This includes installing the necessary tools to run our Python script and manage data. So, we’ll connect to the EC2 instance via `ssh` as we did earlier and run the following commands to install the required tools.
 
