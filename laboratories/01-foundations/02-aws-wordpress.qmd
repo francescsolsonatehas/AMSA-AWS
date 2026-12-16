@@ -187,6 +187,7 @@ If you click the link to the public IP address, it will try to access via HTTPS,
 			Source type: Anywhere-IPv4 (0.0.0.0/0)
 			```
 			The other rule must be:
+			
 			```plaintext
 			Type: SSH
 			Protocol: TCP
