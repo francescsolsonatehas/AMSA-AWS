@@ -198,7 +198,9 @@ Once you're on the EC2 dashboard, click on `Instances` > `Launch Instances`, as 
 
 ![AWS Dashboard](../../figs/laboratories/01-intro/ec2-1.png)
 
-Leave everything as it is except for the `Key pair (login)` option (you’ll need to scroll down to find it). Click the dropdown menu and select the key pair you imported earlier. In this case, it should be `aws-keypair`. Click `Launch instance`, as shown below
+Enter a (EC2) name: **AMSA**
+
+Leave everything else as it is except for the `Key pair (login)` option (you’ll need to scroll down to find it). Click the dropdown menu and select the key pair you imported earlier. In this case, it should be `aws-keypair`. Click `Launch instance`, as shown below
 
 ![AWS Dashboard](../../figs/laboratories/01-intro/ec2-2.png)
 
