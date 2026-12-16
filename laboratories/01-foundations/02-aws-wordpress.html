@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-062162996dd106a7065e301ada5132b1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7897a982fb2bf72e5ce8d0c39ca7a929.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -294,15 +294,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="plaintext"><code>Type: MySQL/Aurora
 Protocol: TCP
 Port Range: 3306
-Source: Custom
-Select the security group of the EC2 instance (launch-wizard-1)</code></pre>
+Source type: Custom
+Source: Select the security group of the EC2 instance (launch-wizard-1)</code></pre>
 <p>Click <code>Save rules</code></p></li>
 <li><p>Connect to the RDS database from the <code>EC2 terminal</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysql</span> <span class="at">-h</span> hostname <span class="at">-u</span> admin <span class="at">-p</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Enter the admin password (created earlier) when prompted</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>hostname</code> is the database (<strong>Endpoint</strong>) saved earlier (<code>wordpress-db.cp66aquygfg3.us-east-1.rds.amazonaws.com</code>) and <code>admin</code> is the master user created earlier, along with its password. This is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysql</span> <span class="at">-h</span> wordpress-db.cp66aquygfg3.us-east-1.rds.amazonaws.com <span class="at">-u</span> admin <span class="at">-p</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Enter</span> password: Lleida2030!!</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Enter</span> password: Lleida2020</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>When entering MySQL, at the MySQL promtp (<strong>MySQL [(none)]&gt; </strong>), create the database <strong>wordpressdb</strong>, user <strong>wordpressuser</strong> and password <strong>wordpresspasswd</strong>, with all permissions:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> wordpressdb;</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="fu">USER</span> <span class="st">'wordpressuser'</span>@<span class="st">'%'</span> <span class="kw">IDENTIFIED</span> <span class="kw">BY</span> <span class="st">'wordpresspasswd'</span>;</span>
@@ -334,7 +334,7 @@ Select the security group of the EC2 instance (launch-wizard-1)</code></pre>
 </div>
 </div>
 <ol start="2" type="1">
-<li>By default, the security group of the EC2 instance does not allow HTTP connections (port 80). You can verify this by trying to access the public IP address of the EC2 instance from a web browser. Enter EC2, click <code>Instances</code>, choose the instance <code>wordpress</code>, copy the <code>Public IPv4 address</code> (i.e.&nbsp;44.200.65.68). Insert <code>http://44.200.65.68</code> in a browser. You will see that it cannot connect.</li>
+<li>By default, the security group of the EC2 instance does not allow HTTP connections (port 80). You can verify this by trying to access the public IP address of the EC2 instance from a web browser. Enter EC2, click <code>Instances</code>, choose our instance <code>EC2</code>, copy the <code>Public IPv4 address</code> (i.e.&nbsp;44.200.65.68). Insert <code>http://44.200.65.68</code> in a browser. You will see that it cannot connect.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -361,7 +361,7 @@ Select the security group of the EC2 instance (launch-wizard-1)</code></pre>
 <pre class="plaintext"><code>Type: HTTP
 Protocol: TCP
 Port Range: 80
-Source: Anywhere-IPv4 (0.0.0.0/0)</code></pre></li>
+Source type: Anywhere-IPv4 (0.0.0.0/0)</code></pre></li>
 <li><p>Click <code>Save rules</code></p></li>
 </ul></li>
 </ul></li>
