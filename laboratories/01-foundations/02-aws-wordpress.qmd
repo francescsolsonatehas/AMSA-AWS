@@ -120,8 +120,8 @@ AWS' relational database service (RDS) is a very interesting option for deployin
      Type: MySQL/Aurora
      Protocol: TCP
      Port Range: 3306
-     Source: Custom
-     Select the security group of the EC2 instance (launch-wizard-1)
+     Source type: Custom
+     Source: Select the security group of the EC2 instance (launch-wizard-1)
      ```
 
     Click `Save rules`
@@ -137,7 +137,7 @@ AWS' relational database service (RDS) is a very interesting option for deployin
    
      ```bash
     mysql -h wordpress-db.cp66aquygfg3.us-east-1.rds.amazonaws.com -u admin -p
-    Enter password: Lleida2030!!
+    Enter password: Lleida2020
     ```
 
 8. When entering MySQL, at the MySQL promtp (**MySQL [(none)]>  **), create the database **wordpressdb**, user **wordpressuser** and password **wordpresspasswd**, with all permissions:
@@ -166,7 +166,7 @@ AWS' relational database service (RDS) is a very interesting option for deployin
 Note that the start command *start* the Apache service, but it does not make it start automatically when the machine is rebooted. Therefore, we also need to run the *enable* command
 :::
 
-2. By default, the security group of the EC2 instance does not allow HTTP connections (port 80). You can verify this by trying to access the public IP address of the EC2 instance from a web browser. Enter EC2, click `Instances`, choose the instance `wordpress`, copy the `Public IPv4 address` (i.e. 44.200.65.68). Insert `http://44.200.65.68` in a browser. You will see that it cannot connect.
+2. By default, the security group of the EC2 instance does not allow HTTP connections (port 80). You can verify this by trying to access the public IP address of the EC2 instance from a web browser. Enter EC2, click `Instances`, choose our instance `EC2`, copy the `Public IPv4 address` (i.e. 44.200.65.68). Insert `http://44.200.65.68` in a browser. You will see that it cannot connect.
 
 ::: {.callout-tip title="Note"}
 If you click the link to the public IP address, it will try to access via HTTPS, but since we don't have an SSL certificate, it won't work. Manually modify the URL to http://<public_ip_addres>
@@ -184,7 +184,7 @@ If you click the link to the public IP address, it will try to access via HTTPS,
 			Type: HTTP
 			Protocol: TCP
 			Port Range: 80
-			Source: Anywhere-IPv4 (0.0.0.0/0)
+			Source type: Anywhere-IPv4 (0.0.0.0/0)
 			```
     	- Click `Save rules`
 
