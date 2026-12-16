@@ -26,7 +26,7 @@ AWS' relational database service (RDS) is a very interesting option for deployin
     * Choose a database creation method **Full configuration**
     * Select the template **Free tier**
     * Select **Single-AZ DB instance deployment (1 instance)**
-    * Select the data base version **MySQL 8.4.11**
+    * Select the data base version **MySQL 8.4.13**
     * DB instance identifier **wordpress-db**
     * Master username **admin**
     * Credential management: **self-managed**
@@ -186,6 +186,14 @@ If you click the link to the public IP address, it will try to access via HTTPS,
 			Port Range: 80
 			Source type: Anywhere-IPv4 (0.0.0.0/0)
 			```
+			The other rule must be:
+			```plaintext
+			Type: SSH
+			Protocol: TCP
+			Port Range: 22
+			Source type: Anywhere-IPv4 (0.0.0.0/0)
+			```
+			
     	- Click `Save rules`
 
 ::: {.callout-tip title="Note"}
