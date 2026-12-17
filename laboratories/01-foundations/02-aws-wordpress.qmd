@@ -69,7 +69,7 @@ AWS' relational database service (RDS) is a very interesting option for deployin
     
      ![EC2 Dashboard](/figs/laboratories/01-intro/ec2-2.png)
     
-     We now have a running EC2 instance. This means we have a remote virtual machine on AWS that we can connect to from the **EC2 dashboard** or from our local computer using SSH (explained in ).
+     We now have a running EC2 instance. This means we have a remote virtual machine on AWS that we can connect to from the **EC2 dashboard** or from our local computer using SSH.
      
      Let’s see how to access from the EC2 dashboard.
 
